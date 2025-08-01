@@ -69,9 +69,9 @@ Always run these commands before committing changes:
 After completing a task and verifying code quality with the above commands, commit your changes. Use conventional commit format for automatic versioning.
 
 #### Conventional Commit Format
-Follow the conventional commit specification:
+Follow the conventional commit specification with concise messages:
 - `feat:` - New features
-- `fix:` - Bug fixes
+- `fix:` - Bug fixes  
 - `docs:` - Documentation changes
 - `style:` - Code style changes (formatting, no logic changes)
 - `refactor:` - Code refactoring without feature changes
@@ -79,4 +79,18 @@ Follow the conventional commit specification:
 - `chore:` - Maintenance tasks, dependency updates
 - `ci:` - CI/CD changes (skipped in versioning)
 
-Example: `feat(zod-openapi): add support for union types`
+Example: `feat(zod-openapi): add union support`
+
+## Code Quality Standards
+
+### TypeScript & Linting
+- Never disable ESLint rules or use `@ts-ignore`
+- Fix TypeScript errors properly, don't use `any` type as workaround
+- Maintain strict type safety throughout codebase
+- Address linting warnings, don't suppress them
+- Never skip tests - fix them properly instead
+
+### Output Conciseness
+- Keep all output concise and to the point
+- Commit messages should be brief but descriptive
+- Avoid verbose explanations unless specifically requested

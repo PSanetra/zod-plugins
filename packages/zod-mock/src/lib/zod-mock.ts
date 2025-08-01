@@ -2,13 +2,11 @@
 import { faker } from '@faker-js/faker';
 import * as randExp from 'randexp';
 import {
-  AnyZodObject,
   z,
   ZodTypeAny,
   ZodType,
   ZodString,
   ZodRecord,
-  util,
 } from 'zod';
 import {
   MockeryMapper,
@@ -18,13 +16,14 @@ import {
 type FakerClass = typeof faker;
 
 function parseObject(
-  zodRef: AnyZodObject,
+  zodRef: z.ZodObject<z.ZodRawShape>,
   options?: GenerateMockOptions
 ): Record<string, ZodTypeAny> {
-  return Object.keys(zodRef.shape).reduce(
+  const shape = zodRef._def.shape;
+  return Object.keys(shape).reduce(
     (carry, key) => ({
       ...carry,
-      [key]: generateMock<ZodTypeAny>(zodRef.shape[key], {
+      [key]: generateMock<ZodTypeAny>(shape[key], {
         ...options,
         keyName: key,
       }),

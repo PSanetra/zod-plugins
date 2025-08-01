@@ -4,16 +4,15 @@ This code is heavily inspired by https://github.com/asteasolutions/zod-to-openap
 
 import { AnatineSchemaObject, extendApi } from './zod-openapi';
 import {z} from "zod";
-import type {ZodType} from "zod";
-
 
 declare module 'zod' {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  interface ZodType<Output = any, Input = Output> {
-    openapi<T extends ZodType<Output, Input>>(
-      this: T,
-      metadata: Partial<AnatineSchemaObject>
-    ): T;
+  namespace z {
+    interface ZodType<Output = unknown, Input = Output> {
+      openapi<T extends ZodType<Output, Input>>(
+        this: T,
+        metadata: Partial<AnatineSchemaObject>
+      ): T;
+    }
   }
 }
 

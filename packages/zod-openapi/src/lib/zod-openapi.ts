@@ -1,7 +1,6 @@
 import type { SchemaObject, SchemaObjectType } from 'openapi3-ts/oas31';
 import merge from 'ts-deepmerge';
 import { z, ZodTypeAny } from 'zod';
-import type { ZodObject } from 'zod';
 
 export type AnatineSchemaObject = SchemaObject & { hideDefinitions?: string[] };
 
@@ -9,7 +8,7 @@ export interface OpenApiZodAny extends ZodTypeAny {
   metaOpenApi?: AnatineSchemaObject | AnatineSchemaObject[];
 }
 
-interface OpenApiZodAnyObject extends AnyZodObject {
+interface OpenApiZodAnyObject extends z.ZodObject<z.ZodRawShape> {
   metaOpenApi?: AnatineSchemaObject | AnatineSchemaObject[];
 }
 
@@ -43,12 +42,13 @@ function iterateZodObject({
   hideDefinitions,
   openApiVersion,
 }: ParsingArgs<OpenApiZodAnyObject>) {
-  const reduced = Object.keys(zodRef.shape)
+  const shape = zodRef._def.shape;
+  const reduced = Object.keys(shape)
     .filter((key) => hideDefinitions?.includes(key) === false)
     .reduce(
       (carry, key) => ({
         ...carry,
-        [key]: generateSchema(zodRef.shape[key], useOutput, openApiVersion),
+        [key]: generateSchema(shape[key], useOutput, openApiVersion),
       }),
       {} as Record<string, SchemaObject>
     );
