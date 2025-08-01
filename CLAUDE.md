@@ -85,7 +85,8 @@ Example: `feat(zod-openapi): add union support`
 
 ### TypeScript & Linting
 - Never disable ESLint rules or use `@ts-ignore`
-- Fix TypeScript errors properly, don't use `any` type as workaround
+- Never use `any` type - apply clean typing strategies instead
+- Fix TypeScript errors properly with proper types
 - Maintain strict type safety throughout codebase
 - Address linting warnings, don't suppress them
 - Never skip tests - fix them properly instead

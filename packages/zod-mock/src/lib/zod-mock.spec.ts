@@ -484,9 +484,9 @@ describe('zod-mock', () => {
   it('ZodFunction', () => {
     // Create a function schema that returns a mock function
     const mockFunction = () => 'mocked-string-result';
-    const func = generateMock(z.any(), { 
+    const func = generateMock(z.unknown(), { 
       backupMocks: { 
-        ZodAny: () => mockFunction 
+        ZodUnknown: () => mockFunction 
       } 
     });
     expect(func).toBeTruthy();
