@@ -30,7 +30,7 @@ export type CompatibleZodType = Pick<
 export type CompatibleZodInfer<T extends CompatibleZodType> = T['_output'];
 
 export type MergeZodSchemaOutput<T extends CompatibleZodType> =
-  T extends z.ZodDiscriminatedUnion<string, infer Options>
+  T extends z.ZodDiscriminatedUnion<infer Options>
     ? Merge<
         object,
         TupleToUnion<{
