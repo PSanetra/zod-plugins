@@ -1,6 +1,7 @@
 import type { SchemaObject, SchemaObjectType } from 'openapi3-ts/oas31';
 import merge from 'ts-deepmerge';
-import { AnyZodObject, z, ZodTypeAny } from 'zod';
+import { z, ZodTypeAny } from 'zod';
+import type { ZodObject } from 'zod';
 
 export type AnatineSchemaObject = SchemaObject & { hideDefinitions?: string[] };
 

@@ -4,13 +4,13 @@ This code is heavily inspired by https://github.com/asteasolutions/zod-to-openap
 
 import { AnatineSchemaObject, extendApi } from './zod-openapi';
 import {z} from "zod";
-import {ZodTypeDef} from "zod";
+import type {ZodType} from "zod";
 
 
 declare module 'zod' {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  interface ZodSchema<Output = any, Def extends ZodTypeDef = ZodTypeDef, Input = Output> {
-    openapi<T extends ZodSchema<Output, Def, Input>>(
+  interface ZodType<Output = any, Input = Output> {
+    openapi<T extends ZodType<Output, Input>>(
       this: T,
       metadata: Partial<AnatineSchemaObject>
     ): T;
@@ -18,14 +18,14 @@ declare module 'zod' {
 }
 
 export function extendZodWithOpenApi(zod: typeof z, forceOverride = false) {
-  if (!forceOverride && typeof zod.ZodSchema.prototype.openapi !== 'undefined') {
+  if (!forceOverride && typeof zod.ZodType.prototype.openapi !== 'undefined') {
     // This zod instance is already extended with the required methods,
     // doing it again will just result in multiple wrapper methods for
     // `optional` and `nullable`
     return;
   }
 
-  zod.ZodSchema.prototype.openapi = function (
+  zod.ZodType.prototype.openapi = function (
     metadata?: Partial<AnatineSchemaObject>
   ) {
       return extendApi(this, metadata)

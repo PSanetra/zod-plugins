@@ -370,7 +370,7 @@ describe('zodOpenapi', () => {
   describe('record support', () => {
     describe('with a value type', () => {
       it('adds the value type to additionalProperties', () => {
-        const zodSchema = extendApi(z.record(z.number().min(2).max(42)), {
+        const zodSchema = extendApi(z.record(z.string(), z.number().min(2).max(42)), {
           description: 'Record this one for me.',
         });
         const apiSchema = generateSchema(zodSchema);
@@ -384,7 +384,7 @@ describe('zodOpenapi', () => {
 
     describe('with unknown value types', () => {
       it('leaves additionalProperties blank', () => {
-        const zodSchema = extendApi(z.record(z.unknown()), {
+        const zodSchema = extendApi(z.record(z.string(), z.unknown()), {
           description: 'Record this one for me.',
         });
         const apiSchema = generateSchema(zodSchema);
@@ -626,6 +626,7 @@ describe('zodOpenapi', () => {
       aNullish: z.string().nullish(),
       stringLengthOutput: z.string().transform((val) => val.length),
       favourites: z.record(
+        z.string(),
         z.object({ name: z.string(), watchCount: z.number() })
       ),
       limit: z.number().default(200),
